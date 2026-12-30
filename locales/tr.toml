@@ -20,7 +20,7 @@
 "core.config.app-id" = "Bu değer; files ya da org.satuk.Files gibi bir uygulama kimliği olmalı."
 "core.config.module" = "Bu değer şunlardan biri olmalı: {values}."
 "core.config.names-count" = "En fazla {max} çalışma alanı adı verilebilir."
-"core.config.chord" = "{chord} geçerli bir tuş kısayolu değil: {token} ne bir tuş ne de bir değiştirici."
+"core.config.chord" = "{chord} geçersiz bir tuş kısayolu: {token} ne bir tuş ne de bir değiştirici."
 "core.config.chord-key" = "{chord}, değiştiricilerden başka bir tuş gerektirir."
 "core.config.chord-repeat" = "{chord} bir değiştiriciyi yineliyor."
 "core.config.conflict" = "{chord} kısayolu {other}. satırda zaten atanmış."

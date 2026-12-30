@@ -6,7 +6,7 @@ use crate::bindings::Action;
 use crate::config::Config;
 use crate::ipc::{Client, IpcError, socket_path};
 use crate::locale::Catalog;
-use crate::protocol::{Body, Command, Notice, Reply, WindowOp};
+use crate::protocol::{Body, Command, Reply, WindowOp};
 use crate::trace;
 use crate::window::WindowId;
 
@@ -110,7 +110,11 @@ fn parse_options(
                 let _ = writeln!(
                     err,
                     "{}",
-                    say(catalog, "core.cli.unknown-option", &[("option", name)])
+                    say(
+                        catalog,
+                        "core.cli.unknown-option",
+                        &[("option", &format!("--{name}"))],
+                    )
                 );
                 return Err(EXIT_USAGE);
             }
@@ -124,7 +128,11 @@ fn parse_options(
                             let _ = writeln!(
                                 err,
                                 "{}",
-                                say(catalog, "core.cli.missing-value", &[("option", name)])
+                                say(
+                                    catalog,
+                                    "core.cli.missing-value",
+                                    &[("option", &format!("--{name}"))],
+                                )
                             );
                             return Err(EXIT_USAGE);
                         }
@@ -701,8 +709,8 @@ fn subscribe(
     }
     loop {
         match client.next_notice() {
-            Ok(Some(Notice::Effects(effects))) => print_json(out, &effects),
-            Ok(Some(Notice::Closed)) | Ok(None) => return EXIT_OK,
+            Ok(Some(notice)) => print_json(out, &notice),
+            Ok(None) => return EXIT_OK,
             Err(error) => return report_transport(catalog, &error, err),
         }
     }
