@@ -11,6 +11,7 @@ pub mod layout;
 pub mod locale;
 pub mod output;
 pub mod protocol;
+pub mod schema;
 pub mod trace;
 pub mod window;
 pub mod workspace;

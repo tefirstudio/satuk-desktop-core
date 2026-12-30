@@ -1,5 +1,5 @@
 use crate::bindings::Bindings;
-use crate::diagnostic::{Diagnostic, Diagnostics};
+use crate::diagnostic::Diagnostics;
 use crate::layout::{LayoutMode, LayoutParams};
 use crate::window::Kind;
 use serde::{Deserialize, Serialize};
@@ -422,13 +422,16 @@ impl Default for Config {
 }
 
 impl Config {
-    pub fn parse(_text: &str) -> Result<Config, Diagnostics> {
-        Err(vec![Diagnostic::error(
-            "config.unsupported",
-            "core.config.unsupported",
-            None,
-            Some(1),
-        )])
+    pub fn parse(text: &str) -> Result<Config, Diagnostics> {
+        crate::schema::parse(text)
+    }
+
+    pub fn to_toml(&self) -> String {
+        crate::schema::to_toml(self)
+    }
+
+    pub fn user_path(get: impl Fn(&str) -> Option<String>) -> Option<std::path::PathBuf> {
+        crate::schema::user_path(get)
     }
 
     pub fn layout_params(&self) -> LayoutParams {

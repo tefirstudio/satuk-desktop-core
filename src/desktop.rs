@@ -7,6 +7,7 @@ use crate::event::{Anchor, Drag, DragKind, Event, Phase, Request};
 use crate::geometry::{Pos, Rect, Size};
 use crate::layout::{LayoutMode, LayoutParams, tile};
 use crate::output::{Output, OutputId};
+use crate::protocol::{BindingInfo, OutputInfo, WindowInfo, WorkspaceInfo};
 use crate::trace::{Snapshot, WindowSnapshot};
 use crate::window::{Flags, Window, WindowId, WindowSpec};
 use crate::workspace::{Workspace, WorkspaceId};
@@ -214,6 +215,80 @@ impl Desktop {
                 .map(|id| id.0)
                 .collect(),
         }
+    }
+
+    pub fn windows_info(&self) -> Vec<WindowInfo> {
+        self.windows
+            .values()
+            .map(|window| WindowInfo {
+                id: window.id.0,
+                app: window.app.clone(),
+                instance: window.instance.clone(),
+                title: window.title.clone(),
+                kind: window.kind,
+                workspace: window.workspace.0,
+                output: window.output.map(|output| output.0),
+                floating: window.floating.is_some(),
+                rect: window.configured,
+                fullscreen: window.flags.fullscreen,
+                maximized: window.flags.maximized,
+                minimized: window.flags.minimized,
+                sticky: window.flags.sticky,
+                urgent: window.flags.urgent,
+                focused: self.focus == Some(window.id),
+                visible: window.visible,
+            })
+            .collect()
+    }
+
+    pub fn workspaces_info(&self) -> Vec<WorkspaceInfo> {
+        self.workspaces
+            .iter()
+            .map(|workspace| WorkspaceInfo {
+                id: workspace.id.0,
+                number: workspace.number,
+                name: workspace.name.clone(),
+                output: workspace.output.map(|output| output.0),
+                layout: workspace.layout,
+                visible: self.is_workspace_visible(workspace.id),
+                windows: workspace.len(),
+            })
+            .collect()
+    }
+
+    pub fn outputs_info(&self) -> Vec<OutputInfo> {
+        self.outputs
+            .iter()
+            .map(|output| OutputInfo {
+                id: output.id.0,
+                name: output.name.clone(),
+                logical: output.logical,
+                scale: output.scale,
+                reserved: output.reserved,
+                primary: output.primary,
+                workspace: self.active.get(&output.id).map(|workspace| workspace.0),
+                active: self.active_output == Some(output.id),
+            })
+            .collect()
+    }
+
+    pub fn bindings_info(&self) -> Vec<BindingInfo> {
+        self.config
+            .bindings
+            .iter()
+            .map(|(chord, action)| BindingInfo {
+                chord: chord.to_string(),
+                action: action.id(),
+            })
+            .collect()
+    }
+
+    pub fn focus_id(&self) -> Option<u64> {
+        self.focus.map(|id| id.0)
+    }
+
+    pub fn config_text(&self) -> String {
+        self.config.to_toml()
     }
 
     fn workspace_mut(&mut self, id: WorkspaceId) -> Option<&mut Workspace> {
