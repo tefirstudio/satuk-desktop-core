@@ -313,7 +313,7 @@ fn the_binary_subscribes_until_the_session_closes() {
     .expect("server");
     let mut state = desktop();
 
-    let mut child = Command::new(binary())
+    let child = Command::new(binary())
         .arg("subscribe")
         .env("SATUK_SOCKET", &socket)
         .env_remove("XDG_RUNTIME_DIR")
