@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "name": "two clients on a laptop display with a top panel",
+  "seed": 7,
+  "outputs": [
+    {
+      "name": "LVDS-1",
+      "logical": { "x": 0, "y": 0, "w": 1366, "h": 768 },
+      "scale": 1.0,
+      "reserved": { "top": 32, "right": 0, "bottom": 0, "left": 0 },
+      "primary": true
+    }
+  ],
+  "steps": [
+    {
+      "name": "terminal",
+      "event": { "WindowAdded": { "id": 1, "app": "satuk-terminal", "title": "Terminal ığüşöç+! İIıi" } },
+      "expect": {
+        "focus": 1,
+        "summaries": ["focus 1", "configure 1 0,32 1366x736", "show 1"],
+        "windows": {
+          "1": { "rect": { "x": 0, "y": 32, "w": 1366, "h": 736 }, "visible": true, "floating": false, "focused": true }
+        }
+      }
+    },
+    {
+      "name": "files",
+      "event": { "WindowAdded": { "id": 2, "app": "satuk-files", "title": "Home" } },
+      "expect": {
+        "focus": 2,
+        "summaries": ["focus 2", "configure 1 0,32 683x736", "configure 2 683,32 683x736", "show 2"],
+        "windows": {
+          "1": { "rect": { "x": 0, "y": 32, "w": 683, "h": 736 } },
+          "2": { "rect": { "x": 683, "y": 32, "w": 683, "h": 736 }, "visible": true, "floating": false, "focused": true }
+        }
+      }
+    },
+    {
+      "name": "float",
+      "event": { "Key": "Super+Shift+Space" },
+      "expect": {
+        "focus": 2,
+        "summaries": ["raise 2", "configure 1 0,32 1366x736", "configure 2 273,179 819x441"],
+        "windows": {
+          "1": { "rect": { "x": 0, "y": 32, "w": 1366, "h": 736 } },
+          "2": { "rect": { "x": 273, "y": 179, "w": 819, "h": 441 }, "floating": true, "focused": true }
+        }
+      }
+    },
+    {
+      "name": "tile",
+      "event": { "Key": "Super+Shift+Space" },
+      "expect": {
+        "focus": 2,
+        "summaries": ["configure 1 0,32 683x736", "configure 2 683,32 683x736"],
+        "windows": {
+          "1": { "rect": { "x": 0, "y": 32, "w": 683, "h": 736 } },
+          "2": { "rect": { "x": 683, "y": 32, "w": 683, "h": 736 }, "floating": false, "focused": true }
+        }
+      }
+    },
+    {
+      "name": "focus left",
+      "event": { "Key": "Super+Left" },
+      "expect": {
+        "focus": 1,
+        "summaries": ["focus 1"],
+        "windows": {
+          "1": { "focused": true },
+          "2": { "focused": false }
+        }
+      }
+    },
+    {
+      "name": "workspace two",
+      "event": { "Key": "Super+2" },
+      "expect": {
+        "focus": null,
+        "summaries": ["workspace 0 2", "focus none", "hide 1", "hide 2"],
+        "windows": {
+          "1": { "visible": false },
+          "2": { "visible": false }
+        }
+      }
+    },
+    {
+      "name": "workspace one keeps focus",
+      "event": { "Key": "Super+1" },
+      "expect": {
+        "focus": 1,
+        "summaries": ["workspace 0 1", "focus 1", "show 1", "show 2"],
+        "windows": {
+          "1": { "visible": true, "focused": true },
+          "2": { "visible": true }
+        }
+      }
+    },
+    {
+      "name": "invalid hotkey is rejected",
+      "event": { "ConfigCandidate": "[bindings]\n\"Super+Shift+Space\" = \"window.explode\"\n" },
+      "expect": {
+        "focus": 1,
+        "summaries": ["config rejected 1"],
+        "windows": {
+          "1": { "rect": { "x": 0, "y": 32, "w": 683, "h": 736 }, "focused": true },
+          "2": { "rect": { "x": 683, "y": 32, "w": 683, "h": 736 } }
+        }
+      }
+    },
+    {
+      "name": "the chord still floats the focused window",
+      "event": { "Key": "Super+Shift+Space" },
+      "expect": {
+        "focus": 1,
+        "summaries": ["raise 1", "configure 1 273,179 819x441", "configure 2 0,32 1366x736"],
+        "windows": {
+          "1": { "rect": { "x": 273, "y": 179, "w": 819, "h": 441 }, "floating": true, "focused": true },
+          "2": { "rect": { "x": 0, "y": 32, "w": 1366, "h": 736 } }
+        }
+      }
+    },
+    {
+      "name": "emergency reset",
+      "event": { "Key": "Super+Shift+Escape" },
+      "expect": {
+        "focus": 1,
+        "windows": {
+          "1": { "floating": true, "focused": true }
+        }
+      }
+    }
+  ]
+}
