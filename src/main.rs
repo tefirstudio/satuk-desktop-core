@@ -1,16 +1,8 @@
 #![forbid(unsafe_code)]
 
 fn main() {
-    let catalog = satuk::locale::Catalog::system();
-    println!(
-        "{}",
-        satuk::locale::Catalog::format(
-            &catalog,
-            "core.version",
-            &std::collections::BTreeMap::from([
-                ("name".to_string(), satuk::NAME.to_string()),
-                ("version".to_string(), satuk::VERSION.to_string()),
-            ])
-        )
-    );
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let env = |name: &str| std::env::var(name).ok();
+    let code = satuk::cli::run(&args, &env, &mut std::io::stdout(), &mut std::io::stderr());
+    std::process::exit(code);
 }
