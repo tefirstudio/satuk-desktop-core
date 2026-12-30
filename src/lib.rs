@@ -1,12 +1,14 @@
 #![forbid(unsafe_code)]
 
 pub mod bindings;
+pub mod cli;
 pub mod config;
 pub mod desktop;
 pub mod diagnostic;
 pub mod effect;
 pub mod event;
 pub mod geometry;
+pub mod ipc;
 pub mod layout;
 pub mod locale;
 pub mod output;
